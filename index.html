@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для самой лучшей ✨</title>
+  <style>
+    :root {
+      --bg-1: #161024;
+      --bg-2: #241436;
+      --card: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.14);
+      --pink: #ff4d8d;
+      --pink-soft: #ff85b3;
+      --gold: #fbbf24;
+      --text: #fff5f9;
+      --muted: #d8b4fe;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(160deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 440px;
+      padding: 24px 18px 50px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 24px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(255, 77, 141, 0.15);
+    }
+
+    .pulse-heart {
+      font-size: 54px;
+      display: inline-block;
+      animation: beat 1.3s infinite ease-in-out;
+      margin-bottom: 10px;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #fff, var(--pink-soft));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .compliment-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px dashed rgba(255, 133, 179, 0.4);
+      border-radius: 16px;
+      padding: 18px 14px;
+      min-height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      transition: 0.2s;
+    }
+
+    .btn-pink {
+      width: 100%;
+      background: linear-gradient(135deg, #ff4d8d 0%, #ec4899 100%);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+      transition: transform 0.15s;
+    }
+
+    .btn-pink:active {
+      transform: scale(0.97);
+    }
+
+    .coupons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .coupon {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .coupon-text strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .coupon-text span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .coupon-btn {
+      background: rgba(255, 77, 141, 0.2);
+      border: 1px solid var(--pink);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .coupon-btn:active {
+      background: var(--pink);
+    }
+
+    .hug-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hug-count {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .hug-btn {
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid var(--gold);
+      color: #fde68a;
+      padding: 11px 16px;
+      border-radius: 13px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      pointer-events: none;
+      animation: floatUp 2.2s ease-out forwards;
+      z-index: 999;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-85vh) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="hero">
+      <div class="pulse-heart">💖</div>
+      <h1>Для самой красивой девушки</h1>
+      <p>Если вдруг день не задался или стало грустно — просто открой эту страницу. Я всегда рядом!</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✨ Нажми, чтобы улыбнуться</div>
+      <div class="compliment-box" id="compliment-text">
+        Ты невероятно красивая и стройная — от тебя невозможно отвести взгляд ❤️
+      </div>
+      <button class="btn-pink" onclick="nextCompliment()">Ещё тёплые слова 💌</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🫂 Банк обнимашек и поцелуев</div>
+      <div class="hug-row">
+        <div>
+          <div style="font-size:12px; color:var(--muted);">Я тебе уже должен:</div>
+          <div class="hug-count" id="hug-counter">10 обнимашек</div>
+        </div>
+        <button class="hug-btn" onclick="addHug()">+ Ещё одну!</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🎟 Твои VIP-купоны (нажми, чтобы забрать)</div>
+      <div class="coupons">
+        <div class="coupon">
+          <div class="coupon-text">
+            <strong>🍫 Доставка вкусняшек</strong>
+            <span>Любой шоколад, кофе или роллы по первому требованию</span>
+          </div>
+          <button class="coupon-btn" onclick="activateCoupon('Доставка вкусняшек 🍫')">Забрать</button>
+        </div>
+
+        <div class="coupon">
+          <div class="coupon-text">
+            <strong>🎬 Вечер кино и объятий</strong>
+            <span>Ты выбираешь любой фильм, я беру плед и вкусное</span>
+          </div>
+          <button class="coupon-btn" onclick="activateCoupon('Вечер кино и объятий 🎬')">Забрать</button>
+        </div>
+
+        <div class="coupon">
+          <div class="coupon-text">
+            <strong>🚗 Поездка куда захочешь</strong>
+            <span>Катаемся по ночному городу под любимую музыку</span>
+          </div>
+          <button class="coupon-btn" onclick="activateCoupon('Поездка по городу 🚗')">Забрать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const TG_USERNAME = "BMW_3420";
+
+    const compliments = [
+      "Ты невероятно красивая и стройная — от тебя невозможно отвести взгляд ❤️",
+      "У тебя потрясающая фигура, шикарная улыбка и самые красивые глаза ✨",
+      "Даже если сегодня всё идёт не по плану — помни, что ты у меня самая лучшая 🥰",
+      "Когда ты рядом, все проблемы сразу уходят на второй план 💫",
+      "Ты выглядишь сногсшибательно в любой момент, просто знай это 💖",
+      "Не грусти, пожалуйста — я готов примчаться и обнять тебя в любую секунду 🫂",
+      "Ты самая нежная, красивая и особенная девушка на свете 🌸",
+      "Обожаю твой смех и то, как легко с тобой рядом ❤️"
+    ];
+
+    let index = 0;
+    let hugs = 10;
+
+    function nextCompliment() {
+      index = (index + 1) % compliments.length;
+      document.getElementById("compliment-text").textContent = compliments[index];
+      spawnHearts(5);
+    }
+
+    function addHug() {
+      hugs += 1;
+      document.getElementById("hug-counter").textContent = hugs + " обнимашек";
+      spawnHearts(4);
+    }
+
+    function activateCoupon(couponName) {
+      spawnHearts(8);
+      const msg = "Привет! Я активировала свой VIP-купон с сайта: «" + couponName + "» 💖 Жду выполнения!";
+      const url = "https://t.me" + TG_USERNAME + "?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
+    }
+
+    function spawnHearts(count) {
+      const emojis = ["💖", "✨", "🥰", "🌸", "❤️"];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        el.style.left = Math.random() * 85 + 5 + "%";
+        el.style.animationDuration = (Math.random() * 1 + 1.6) + "s";
+        document.body.appendChild(el);
+        setTimeout(function() { el.remove(); }, 2500);
+      }
+    }
+  </script>
+</body>
+</html>
